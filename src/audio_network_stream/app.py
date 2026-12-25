@@ -56,6 +56,7 @@ class AppController:
             if not (1024 <= int(port_override) <= 65535):
                 raise ValueError("A porta deve estar entre 1024 e 65535.")
             self.config.settings.server.port = int(port_override)
+        self.platform = platform or sys.platform
         self.devices = DeviceManager(providers=providers, platform=platform)
         self.web_dir = Path(web_assets) if web_assets else web_dir()
         self.auto_open_browser = auto_open_browser
@@ -136,6 +137,7 @@ class AppController:
             self.config,
             self.devices,
             self.hub,
+            platform=self.platform,
             on_state_change=self._notify_state_listeners,
             log_file=self.log_file,
             device_poll_interval=self.device_poll_interval,
