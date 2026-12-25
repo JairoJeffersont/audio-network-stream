@@ -101,6 +101,7 @@ class StreamManager:
         devices: DeviceManager,
         hub: AudioHub,
         *,
+        platform: str | None = None,
         on_state_change: Callable[[], None] | None = None,
         log_file: str = "",
         device_poll_interval: float = 2.0,
@@ -113,6 +114,7 @@ class StreamManager:
         self.config = config
         self.devices = devices
         self.hub = hub
+        self.platform = platform or sys.platform
         self.on_state_change = on_state_change
         self.log_file = log_file
         self.device_poll_interval = float(device_poll_interval)
@@ -235,7 +237,7 @@ class StreamManager:
         profile = resolve_quality(settings.quality)
         return {
             "type": "snapshot",
-            "app": {"name": APP_NAME, "version": __version__, "platform": sys.platform},
+            "app": {"name": APP_NAME, "version": __version__, "platform": self.platform},
             "stream": self.stream_status(),
             "clients": [s.to_admin_dict() for s in self._sessions.values()],
             "devices": [d.to_dict() for d in self.devices.devices],
