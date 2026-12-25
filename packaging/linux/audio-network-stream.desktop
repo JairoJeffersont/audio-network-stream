@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Audio Network Stream
+Comment=Transmita o áudio deste computador pela rede local
+Comment[en]=Stream this computer's audio over the local network
+Comment[es]=Transmite el audio de este equipo por la red local
+Exec=audio-network-stream
+Icon=audio-network-stream
+Terminal=false
+Categories=AudioVideo;Audio;Network;
+Keywords=audio;stream;lan;webrtc;music;radio;
+StartupNotify=false

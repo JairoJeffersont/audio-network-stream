@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#060b15" />
+    <meta name="description" content="Ouça ao vivo o áudio compartilhado na sua rede local pelo Audio Network Stream." />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Audio Stream" />
+    <title>Ouvir — Audio Network Stream</title>
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/static/icons/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/static/css/base.css" />
+    <link rel="stylesheet" href="/static/css/client.css" />
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/client.js" defer></script>
+  </head>
+  <body class="client-body">
+    <a class="skip-link" href="#player-card">Pular para o player</a>
+
+    <header class="topbar client-topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <img src="/static/icons/icon-192.png" alt="" width="38" height="38" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">Audio Network Stream</span>
+          <span class="brand-tag">Player ao vivo · rede local</span>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <button id="btn-install" class="btn btn-sm" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v11" /><path d="m7.5 10.5 4.5 4.5 4.5-4.5" /><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+          </svg>
+          <span class="btn-label-responsive">Instalar app</span>
+        </button>
+        <button type="button" class="btn btn-icon btn-sm btn-ghost" data-theme-toggle aria-label="Alternar tema">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="client-main">
+      <section id="player-card" class="card player-card" aria-labelledby="station-title">
+        <div class="player-head">
+          <div class="station-block">
+            <span class="eyebrow">Transmissão ao vivo pela rede local</span>
+            <h1 id="station-title">Audio Network Stream</h1>
+            <p id="station-meta" class="muted station-meta">Conectando ao transmissor…</p>
+          </div>
+          <span id="live-badge" class="badge badge-neutral">
+            <span class="dot" id="live-badge-dot"></span>
+            <span id="live-badge-text">Verificando…</span>
+          </span>
+        </div>
+
+        <div class="player-stage">
+          <div class="play-wrap">
+            <span class="play-ring play-ring-1" aria-hidden="true"></span>
+            <span class="play-ring play-ring-2" aria-hidden="true"></span>
+            <button id="btn-play" class="play-button" type="button" aria-label="Ouvir transmissão">
+              <svg id="icon-play" class="play-icon play-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z" />
+              </svg>
+              <svg id="icon-stop" class="play-icon play-icon-stop" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="6" width="12" height="12" rx="2" />
+              </svg>
+              <span id="play-spinner" class="spinner play-spinner" hidden aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="stage-info">
+            <p id="status-title" class="status-title" role="status" aria-live="polite">Carregando…</p>
+            <p id="status-detail" class="status-detail muted">Verificando a transmissão…</p>
+
+            <div id="status-alert" class="alert alert-info status-alert" role="status" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" />
+              </svg>
+              <span id="status-alert-text" class="status-alert-text"></span>
+              <button id="btn-retry" class="btn btn-sm" type="button" hidden>Tentar agora</button>
+            </div>
+
+            <div class="stage-chips">
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 9.5h3l5-4v13l-5-4H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" />
+                  <path d="M16 8.5a5 5 0 0 1 0 7" /><path d="M18.8 6a8.5 8.5 0 0 1 0 12" />
+                </svg>
+                <span id="chip-quality">Qualidade —</span>
+              </span>
+              <span class="chip">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9" /><path d="M12 7v5l3.2 2" />
+                </svg>
+                <span id="chip-timer" class="mono" title="Tempo de reprodução desta sessão">00:00</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div id="player-vu" class="player-vu" aria-label="Nível do áudio recebido">
+          <div class="vu-head">
+            <span class="eyebrow">Nível do áudio recebido</span>
+            <span class="vu-flags">
+              <span id="vu-clip" class="badge badge-bad" hidden>Clipping</span>
+            </span>
+          </div>
+          <div class="cvu-meter" role="img" aria-label="Medidor de nível estéreo do áudio recebido, em dBFS">
+            <div class="cvu-row" id="vu-row-l">
+              <span class="cvu-label" id="vu-label-l">L</span>
+              <div class="cvu-track">
+                <div class="cvu-gradient"></div>
+                <div class="cvu-cover" id="vu-cover-l"></div>
+                <div class="cvu-peak" id="vu-peak-l"></div>
+              </div>
+              <span class="cvu-value mono" id="vu-val-l">-∞</span>
+            </div>
+            <div class="cvu-row" id="vu-row-r">
+              <span class="cvu-label" id="vu-label-r">R</span>
+              <div class="cvu-track">
+                <div class="cvu-gradient"></div>
+                <div class="cvu-cover" id="vu-cover-r"></div>
+                <div class="cvu-peak" id="vu-peak-r"></div>
+              </div>
+              <span class="cvu-value mono" id="vu-val-r">-∞</span>
+            </div>
+          </div>
+          <div class="vu-foot">
+            <span>RMS <span id="vu-rms" class="mono">-∞</span> dBFS</span>
+            <span>Pico <span id="vu-pk" class="mono">-∞</span> dBFS</span>
+          </div>
+          <p class="hint" id="vu-hint">Medido no próprio navegador a partir do áudio que está sendo reproduzido neste dispositivo.</p>
+        </div>
+
+        <div class="player-controls">
+          <button id="btn-mute" class="btn btn-icon" type="button" aria-label="Silenciar" aria-pressed="false">
+            <svg class="vol-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3l5-4v13l-5-4H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" />
+              <path d="M16 8.5a5 5 0 0 1 0 7" /><path d="M18.8 6a8.5 8.5 0 0 1 0 12" />
+            </svg>
+            <svg class="vol-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 9.5h3l5-4v13l-5-4H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1Z" />
+              <path d="m16.5 9.5 5 5M21.5 9.5l-5 5" />
+            </svg>
+          </button>
+          <label class="visually-hidden" for="volume">Volume</label>
+          <input type="range" id="volume" class="range volume-range" min="0" max="100" step="1" value="100" />
+          <span id="volume-value" class="mono volume-value" aria-hidden="true">100%</span>
+        </div>
+
+        <audio id="audio" playsinline preload="none"></audio>
+      </section>
+
+      <div class="client-grid">
+        <section class="card" aria-labelledby="metrics-title">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2 id="metrics-title">Conexão</h2>
+              <p class="card-subtitle">Métricas reais informadas pelo transmissor (RTCP), atualizadas a cada 2 segundos</p>
+            </div>
+            <span id="quality-badge" class="badge badge-neutral">Sem conexão</span>
+          </div>
+          <dl class="metrics-grid">
+            <div class="metric">
+              <dt>Latência (RTT)</dt>
+              <dd class="mono" id="metric-rtt">—</dd>
+            </div>
+            <div class="metric">
+              <dt>Bitrate</dt>
+              <dd class="mono" id="metric-bitrate">—</dd>
+            </div>
+            <div class="metric">
+              <dt>Perda de pacotes</dt>
+              <dd class="mono" id="metric-loss">—</dd>
+            </div>
+            <div class="metric">
+              <dt>Jitter</dt>
+              <dd class="mono" id="metric-jitter">—</dd>
+            </div>
+          </dl>
+          <dl class="mini-facts">
+            <div class="kv"><dt>Qualidade da transmissão</dt><dd id="conn-quality">—</dd></div>
+            <div class="kv"><dt>Buffer de reprodução</dt><dd id="conn-buffer">—</dd></div>
+            <div class="kv"><dt>Sessão</dt><dd class="mono" id="conn-session">—</dd></div>
+          </dl>
+          <p class="hint">Os traços (—) aparecem enquanto o transmissor ainda não enviou medições desta sessão.</p>
+        </section>
+
+        <section class="card" aria-labelledby="bg-title">
+          <div class="card-header">
+            <div class="card-heading">
+              <h2 id="bg-title">Ouvindo em segundo plano</h2>
+              <p class="card-subtitle">O player não pausa ao trocar de aba ou minimizar a janela; o comportamento com a tela bloqueada depende do navegador e do sistema</p>
+            </div>
+          </div>
+
+          <div class="form-row" id="wake-row" hidden>
+            <div class="form-row-text">
+              <span class="form-row-title" id="wake-label">Manter tela ligada</span>
+              <span class="hint">Impede o bloqueio automático da tela enquanto você ouve. Consome mais bateria.</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-wake" aria-labelledby="wake-label" />
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div id="install-row" class="form-row" hidden>
+            <div class="form-row-text">
+              <span class="form-row-title">Instalar como aplicativo</span>
+              <span class="hint">Adiciona um ícone na tela inicial e abre o player em janela própria, sem barra de endereço.</span>
+            </div>
+            <button id="btn-install-card" class="btn btn-sm" type="button">Instalar app</button>
+          </div>
+
+          <p id="bg-note-main" class="small text-2 bg-note-main">
+            Deixe a reprodução ativa e evite fechar a aba. Em computadores, trocar de aba ou minimizar a janela não interrompe o som. Em celulares e tablets, o sistema pode pausar o áudio ao bloquear a tela ou trocar de aplicativo.
+          </p>
+
+          <details class="bg-details">
+            <summary>Dicas e limitações por dispositivo</summary>
+            <ul class="bg-list">
+              <li>
+                <strong>Computador (Chrome, Edge, Firefox):</strong> o áudio continua tocando ao trocar de aba, minimizar a janela ou bloquear a tela do computador. Não feche a aba nem coloque o computador para dormir.
+              </li>
+              <li>
+                <strong>Android (Chrome ou Firefox):</strong> use os controles de mídia na notificação ou na tela de bloqueio para pausar e retomar. Alguns fabricantes suspendem abas em segundo plano para economizar bateria; se o som parar com a tela apagada, permita a execução em segundo plano para o navegador ou desative a otimização de bateria para ele.
+              </li>
+              <li>
+                <strong>iPhone e iPad (Safari):</strong> o sistema costuma interromper o áudio de páginas web quando a tela é bloqueada ou você sai do Safari. Ao voltar, o player tenta retomar; se não conseguir, toque no botão de reprodução. Manter a tela ligada ou adicionar à Tela de Início pode ajudar, mas a reprodução em segundo plano não é garantida pela Apple.
+              </li>
+              <li>
+                <strong>Aplicativo instalado (PWA):</strong> em navegadores compatíveis, o player instalado abre em janela própria e tende a continuar tocando por mais tempo em segundo plano. A instalação direta pelo navegador depende do suporte do dispositivo.
+              </li>
+              <li>
+                <strong>Rede local:</strong> você precisa estar na mesma rede Wi-Fi ou cabeada do computador que transmite. Se a conexão cair, o player reconecta sozinho quando a rede voltar.
+              </li>
+            </ul>
+          </details>
+        </section>
+      </div>
+
+      <footer class="client-footer">
+        <span>Audio Network Stream — áudio em tempo real via WebRTC/Opus, direto na rede local, sem serviços externos.</span>
+      </footer>
+    </main>
+
+    <div id="password-modal" class="modal-backdrop" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+        <div class="modal-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10.5" width="16" height="10" rx="2.5" />
+            <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /><path d="M12 14.5v2.5" />
+          </svg>
+        </div>
+        <h2 id="password-modal-title">Transmissão protegida</h2>
+        <p id="password-modal-text">Digite a senha de acesso informada pelo transmissor deste computador.</p>
+        <form id="password-form" novalidate>
+          <div class="field mt-16">
+            <label for="password-input">Senha de acesso</label>
+            <input type="password" id="password-input" class="input" autocomplete="current-password" maxlength="128" placeholder="Digite a senha" />
+          </div>
+          <p id="password-error" class="error-text mt-8" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" id="btn-password-cancel" class="btn">Cancelar</button>
+            <button type="submit" id="btn-password-submit" class="btn btn-primary">Entrar e ouvir</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" role="status" aria-live="polite"></div>
+  </body>
+</html>

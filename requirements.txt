@@ -1,0 +1,14 @@
+# Dependências de execução (tempo real) do Audio Network Stream.
+# Instale com: pip install -r requirements.txt
+aiortc>=1.18,<2
+av>=16
+fastapi>=0.115
+numpy>=1.26
+pillow>=10
+psutil>=5.9
+pystray>=0.19
+qrcode>=7.4
+sounddevice>=0.5
+uvicorn>=0.35
+websockets>=13
+PyAudioWPatch>=0.2.12; sys_platform == "win32"

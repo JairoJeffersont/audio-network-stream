@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# PyInstaller / empacotamento
+packaging/**/dist/
+packaging/**/build/
+packaging/linux/debroot/
+packaging/linux/*.deb
+packaging/linux/*.AppImage
+packaging/linux/AppDir/
+packaging/windows/*.exe
+packaging/windows/Output/
+packaging/windows/ISCC/
+!packaging/windows/installer.iss
+!packaging/linux/*.desktop
+!packaging/linux/*.sh
+
+# Ambiente local do aplicativo
+*.log
+.env
+.ans-config/
+screenshots/tmp/
+
+# IDEs / SO
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

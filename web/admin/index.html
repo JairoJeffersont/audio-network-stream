@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f2f5fa" />
+    <meta name="description" content="Painel de controle do transmissor Audio Network Stream." />
+    <title>Painel — Audio Network Stream</title>
+    <link rel="icon" href="/static/icons/favicon.ico" sizes="any" />
+    <link rel="stylesheet" href="/static/css/base.css" />
+    <link rel="stylesheet" href="/static/css/admin.css" />
+    <script src="/static/js/theme.js"></script>
+    <script src="/static/js/admin.js" defer></script>
+  </head>
+  <body class="admin-body">
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">
+          <img src="/static/icons/icon-192.png" alt="" width="38" height="38" />
+        </span>
+        <div class="brand-text">
+          <span class="brand-name">Audio Network Stream</span>
+          <span class="brand-tag">Painel do transmissor · <span id="top-version">v1.0.1</span></span>
+        </div>
+      </div>
+      <span id="conn-pill" class="badge badge-neutral" title="Conexão em tempo real com o servidor local">
+        <span class="dot"></span>
+        <span id="conn-text">Conectando…</span>
+      </span>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <a class="btn btn-sm" href="/client" target="_blank" rel="noopener" title="Abrir a página do ouvinte neste computador">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 14v-2a8 8 0 0 1 16 0v2" />
+            <path d="M4 14h2.5a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 6.5 20H6a2 2 0 0 1-2-2v-4Z" />
+            <path d="M20 14h-2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h.5a2 2 0 0 0 2-2v-4Z" />
+          </svg>
+          <span class="btn-label-responsive">Ouvir neste PC</span>
+        </a>
+        <button type="button" class="btn btn-icon btn-sm btn-ghost" data-theme-toggle aria-label="Alternar tema">
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2" />
+            <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="admin-layout">
+      <nav class="side-nav" aria-label="Seções do painel">
+        <a href="#transmissao" class="nav-link is-active" data-nav="transmissao">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20v-6" /><circle cx="12" cy="10" r="3" /><path d="M5.6 15.4a9 9 0 1 1 12.8 0" /><path d="M8.5 12.5a5 5 0 1 1 7 0" />
+          </svg>
+          <span>Transmissão</span>
+        </a>
+        <a href="#acesso" class="nav-link" data-nav="acesso">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><path d="M14 14h3v3h-3zM20 14v.01M20 20v.01M17 20h.01" />
+          </svg>
+          <span>Acesso e QR Code</span>
+        </a>
+        <a href="#clientes" class="nav-link" data-nav="clientes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.2" /><path d="M2.8 20a6.2 6.2 0 0 1 12.4 0" /><path d="M16 5.2a3.2 3.2 0 0 1 0 6.1" /><path d="M17.5 14.4a5.6 5.6 0 0 1 3.7 5.6" />
+          </svg>
+          <span>Ouvintes</span>
+          <span id="nav-clients-count" class="nav-badge" hidden>0</span>
+        </a>
+        <a href="#fontes" class="nav-link" data-nav="fontes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 13v-1a8 8 0 0 1 16 0v1" /><path d="M4 13h2.5A1.5 1.5 0 0 1 8 14.5v3A1.5 1.5 0 0 1 6.5 19H6a2 2 0 0 1-2-2v-4Z" /><path d="M20 13h-2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h.5a2 2 0 0 0 2-2v-4Z" />
+          </svg>
+          <span>Fontes de áudio</span>
+        </a>
+        <a href="#qualidade" class="nav-link" data-nav="qualidade">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 6h10M18 6h2M4 12h2M10 12h10M4 18h7M15 18h5" /><circle cx="16" cy="6" r="2" /><circle cx="8" cy="12" r="2" /><circle cx="13" cy="18" r="2" />
+          </svg>
+          <span>Qualidade</span>
+        </a>
+        <a href="#config" class="nav-link" data-nav="config">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.09a1.7 1.7 0 0 0 1.56 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z" />
+          </svg>
+          <span>Configurações</span>
+        </a>
+        <div class="side-foot">
+          <span class="eyebrow">Servidor local</span>
+          <span class="mono small">localhost:<span id="nav-port">8765</span></span>
+          <span class="hint">A transmissão continua mesmo com esta janela fechada.</span>
+        </div>
+      </nav>
+
+      <main id="conteudo" class="admin-main">
+        <!-- ============================================================ TRANSMISSÃO -->
+        <section id="transmissao" class="section" aria-labelledby="titulo-transmissao">
+          <div class="card hero-card">
+            <div class="hero-grid">
+              <div class="hero-main">
+                <div class="row hero-status-row">
+                  <span id="stream-state-badge" class="badge badge-neutral">
+                    <span class="dot"></span>
+                    <span id="stream-state-text">Verificando…</span>
+                  </span>
+                  <span id="onair-timer" class="mono small muted" hidden>
+                    No ar há <span id="onair-elapsed">00:00</span>
+                  </span>
+                </div>
+                <h1 id="hero-title">Audio Network Stream</h1>
+                <p id="hero-subtitle" class="muted hero-subtitle">Conectando ao servidor local…</p>
+                <div id="stream-alert" class="alert alert-warn" role="status" hidden>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 9v4M12 17h.01" /><path d="M10.3 3.9 2.4 17.5A2 2 0 0 0 4.1 20.5h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z" />
+                  </svg>
+                  <span id="stream-alert-text"></span>
+                </div>
+                <div class="hero-actions">
+                  <button id="btn-start" class="btn btn-primary btn-lg" type="button">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2Z" /></svg>
+                    <span id="btn-start-label">Iniciar transmissão</span>
+                  </button>
+                  <button id="btn-stop" class="btn btn-live btn-lg" type="button" hidden>
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" /></svg>
+                    Parar transmissão
+                  </button>
+                  <span id="stream-spinner" class="spinner" hidden aria-hidden="true"></span>
+                </div>
+                <dl class="hero-facts">
+                  <div class="fact">
+                    <dt>Fonte de áudio</dt>
+                    <dd id="fact-device">—</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Qualidade</dt>
+                    <dd id="fact-quality">—</dd>
+                  </div>
+                  <div class="fact">
+                    <dt>Ouvintes conectados</dt>
+                    <dd id="fact-clients">0</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="hero-vu">
+                <div class="vu-head">
+                  <span class="eyebrow">Nível de áudio (saída)</span>
+                  <span class="vu-flags">
+                    <span id="vu-clip" class="badge badge-bad" hidden>Clipping</span>
+                    <span id="vu-idle" class="badge badge-neutral" hidden>Sem sinal</span>
+                  </span>
+                </div>
+                <div class="vu-meter" role="img" aria-label="Medidor de nível estéreo em dBFS">
+                  <div class="vu-scale" aria-hidden="true">
+                    <span class="vu-tick tick-0">0</span>
+                    <span class="vu-tick tick-6">-6</span>
+                    <span class="vu-tick tick-12">-12</span>
+                    <span class="vu-tick tick-24">-24</span>
+                    <span class="vu-tick tick-36">-36</span>
+                    <span class="vu-tick tick-48">-48</span>
+                    <span class="vu-tick tick-60">-60 dB</span>
+                  </div>
+                  <div class="vu-channels">
+                    <div class="vu-row">
+                      <span class="vu-label">L</span>
+                      <div class="vu-track">
+                        <div class="vu-gradient"></div>
+                        <div class="vu-cover" id="vu-cover-l"></div>
+                        <div class="vu-peak" id="vu-peak-l"></div>
+                      </div>
+                      <span class="vu-value mono" id="vu-val-l">-∞</span>
+                    </div>
+                    <div class="vu-row">
+                      <span class="vu-label">R</span>
+                      <div class="vu-track">
+                        <div class="vu-gradient"></div>
+                        <div class="vu-cover" id="vu-cover-r"></div>
+                        <div class="vu-peak" id="vu-peak-r"></div>
+                      </div>
+                      <span class="vu-value mono" id="vu-val-r">-∞</span>
+                    </div>
+                  </div>
+                  <div class="vu-foot">
+                    <span>RMS <span id="vu-rms" class="mono">-∞</span> dBFS</span>
+                    <span>Pico <span id="vu-pk" class="mono">-∞</span> dBFS</span>
+                  </div>
+                </div>
+                <p class="hint" id="vu-hint">O medidor funciona inclusive com a transmissão parada (pré-visualização da fonte selecionada).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="two-col">
+          <!-- ============================================================ ACESSO -->
+          <section id="acesso" class="section" aria-labelledby="titulo-acesso">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-heading">
+                  <h2 id="titulo-acesso">Acesso dos ouvintes</h2>
+                  <p class="card-subtitle">Endereço e QR Code para abrir no celular ou em outro computador</p>
+                </div>
+                <button id="btn-copy-url" class="btn btn-sm" type="button" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span id="btn-copy-label">Copiar endereço</span>
+                </button>
+              </div>
+              <div class="access-grid">
+                <div class="access-info">
+                  <div class="field">
+                    <span class="field-label">Endereço na rede local</span>
+                    <div class="url-box">
+                      <span id="access-url" class="mono">—</span>
+                    </div>
+                    <p class="hint">O endereço e o QR Code são atualizados automaticamente se o IP do computador ou a interface de rede mudar.</p>
+                  </div>
+                  <div class="field">
+                    <label for="select-interface">Interface de rede usada no endereço</label>
+                    <select id="select-interface" class="select"></select>
+                    <p class="hint" id="interface-hint">Automático escolhe a melhor interface ativa (Wi-Fi/Ethernet, rota padrão).</p>
+                  </div>
+                  <dl class="mini-facts">
+                    <div class="kv"><dt>Painel neste computador</dt><dd class="mono break-word" id="access-admin-url">http://localhost:8765/admin</dd></div>
+                    <div class="kv"><dt>Ouvir neste computador</dt><dd class="mono break-word" id="access-local-url">http://localhost:8765/client</dd></div>
+                    <div class="kv"><dt>Porta do servidor</dt><dd class="mono" id="access-port">8765</dd></div>
+                  </dl>
+                </div>
+                <div class="qr-card">
+                  <div class="qr-frame" id="qr-frame">
+                    <img id="qr-image" alt="QR Code para acessar a transmissão" width="212" height="212" />
+                  </div>
+                  <div id="qr-empty" class="qr-empty" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M2 8.8a15 15 0 0 1 20 0" /><path d="M5 12.5a10 10 0 0 1 14 0" /><path d="M8.5 16a5 5 0 0 1 7 0" /><path d="M3 3l18 18" />
+                    </svg>
+                    <strong>Sem rede disponível</strong>
+                    <span class="hint">Conecte o computador a uma rede Wi-Fi ou Ethernet para gerar o endereço e o QR Code.</span>
+                  </div>
+                  <p class="hint qr-caption">Aponte a câmera do celular para ouvir</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============================================================ FONTES -->
+          <section id="fontes" class="section" aria-labelledby="titulo-fontes">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-heading">
+                  <h2 id="titulo-fontes">Fontes de áudio</h2>
+                  <p class="card-subtitle">Escolha o que será transmitido: áudio do sistema (loopback) ou uma entrada</p>
+                </div>
+                <button id="btn-refresh-devices" class="btn btn-sm" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 11a8 8 0 0 0-14.6-4.5L4 8" /><path d="M4 4v4h4" /><path d="M4 13a8 8 0 0 0 14.6 4.5L20 16" /><path d="M20 20v-4h-4" />
+                  </svg>
+                  Atualizar
+                </button>
+              </div>
+              <div id="devices-errors" class="alert alert-warn" hidden></div>
+              <div id="devices-container" class="devices">
+                <div class="device-group" id="group-loopback" hidden>
+                  <h3>Áudio do sistema <span class="badge badge-accent">Loopback</span></h3>
+                  <p class="hint group-hint">Captura exatamente o que está tocando no computador (música, navegador, chamadas).</p>
+                  <div id="devices-loopback" class="device-list"></div>
+                </div>
+                <div class="device-group" id="group-input" hidden>
+                  <h3>Entradas de áudio <span class="badge badge-neutral">Microfone / linha</span></h3>
+                  <div id="devices-input" class="device-list"></div>
+                </div>
+                <div id="devices-empty" class="empty-state" hidden>
+                  <strong>Nenhuma fonte de áudio encontrada</strong>
+                  <p>Verifique se há um dispositivo de som ativo no sistema e clique em Atualizar.</p>
+                </div>
+              </div>
+              <p class="hint">Ao trocar de fonte com a transmissão no ar, os ouvintes passam a receber o novo som imediatamente.</p>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================ CLIENTES -->
+        <section id="clientes" class="section" aria-labelledby="titulo-clientes">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-heading">
+                <h2 id="titulo-clientes">Ouvintes conectados <span id="clients-count" class="badge badge-neutral">0</span></h2>
+                <p class="card-subtitle">Métricas reais de cada conexão WebRTC (RTCP), atualizadas a cada 2 segundos</p>
+              </div>
+              <span class="badge badge-neutral" id="clients-limit-badge">Limite: 16</span>
+            </div>
+            <div class="table-wrap" id="clients-table-wrap" hidden>
+              <table class="clients-table" id="clients-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Ouvinte</th>
+                    <th scope="col">Dispositivo</th>
+                    <th scope="col">Estado</th>
+                    <th scope="col">Latência</th>
+                    <th scope="col">Bitrate</th>
+                    <th scope="col">Perda</th>
+                    <th scope="col">Jitter</th>
+                    <th scope="col">Qualidade</th>
+                    <th scope="col" class="col-action"><span class="visually-hidden">Ação</span></th>
+                  </tr>
+                </thead>
+                <tbody id="clients-body"></tbody>
+              </table>
+            </div>
+            <div id="clients-empty" class="empty-state">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 14v-2a8 8 0 0 1 16 0v2" /><path d="M4 14h2.5a1.5 1.5 0 0 1 1.5 1.5v3A1.5 1.5 0 0 1 6.5 20H6a2 2 0 0 1-2-2v-4Z" /><path d="M20 14h-2.5a1.5 1.5 0 0 0-1.5 1.5v3a1.5 1.5 0 0 0 1.5 1.5h.5a2 2 0 0 0 2-2v-4Z" />
+              </svg>
+              <strong>Nenhum ouvinte conectado ainda</strong>
+              <p>Compartilhe o endereço ou o QR Code. Quando alguém abrir o link e tocar em Reproduzir, este cliente aparecerá aqui com as métricas reais da conexão.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ QUALIDADE -->
+        <section id="qualidade" class="section" aria-labelledby="titulo-qualidade">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-heading">
+                <h2 id="titulo-qualidade">Qualidade do áudio</h2>
+                <p class="card-subtitle">Vale para todos os ouvintes. Ao aplicar, a transmissão é renegociada automaticamente.</p>
+              </div>
+              <span id="quality-current" class="badge badge-accent">—</span>
+            </div>
+            <div class="profile-grid" id="profile-grid" role="radiogroup" aria-label="Perfis de qualidade">
+              <label class="profile-card" data-profile="economy">
+                <input type="radio" name="quality-profile" value="economy" class="profile-input" />
+                <span class="profile-body">
+                  <span class="profile-top">
+                    <strong>Econômica</strong>
+                    <span class="badge badge-neutral">32 kbps</span>
+                  </span>
+                  <span class="profile-desc">Opus mono, 20 ms, FEC, modo voz. Ideal para Wi-Fi congestionado ou muitos ouvintes.</span>
+                  <span class="profile-specs">1 canal · ~100 ms de buffer · ~39 kbps por ouvinte</span>
+                </span>
+              </label>
+              <label class="profile-card" data-profile="balanced">
+                <input type="radio" name="quality-profile" value="balanced" class="profile-input" />
+                <span class="profile-body">
+                  <span class="profile-top">
+                    <strong>Equilibrada</strong>
+                    <span class="badge badge-accent">Recomendada</span>
+                  </span>
+                  <span class="profile-desc">Opus estéreo, 20 ms, FEC, modo música. Melhor equilíbrio entre qualidade, rede e latência.</span>
+                  <span class="profile-specs">64 kbps · 2 canais · ~80 ms de buffer · ~73 kbps por ouvinte</span>
+                </span>
+              </label>
+              <label class="profile-card" data-profile="high">
+                <input type="radio" name="quality-profile" value="high" class="profile-input" />
+                <span class="profile-body">
+                  <span class="profile-top">
+                    <strong>Alta qualidade</strong>
+                    <span class="badge badge-neutral">128 kbps</span>
+                  </span>
+                  <span class="profile-desc">Opus estéreo, 20 ms, FEC, modo música. Música com mais detalhe; pede Wi-Fi estável.</span>
+                  <span class="profile-specs">2 canais · ~100 ms de buffer · ~142 kbps por ouvinte</span>
+                </span>
+              </label>
+              <label class="profile-card" data-profile="custom">
+                <input type="radio" name="quality-profile" value="custom" class="profile-input" />
+                <span class="profile-body">
+                  <span class="profile-top">
+                    <strong>Personalizada</strong>
+                    <span class="badge badge-neutral">Ajuste fino</span>
+                  </span>
+                  <span class="profile-desc">Defina bitrate, canais, tamanho do pacote, FEC e buffer de reprodução.</span>
+                  <span class="profile-specs">16–256 kbps · mono/estéreo · 10/20/40 ms</span>
+                </span>
+              </label>
+            </div>
+
+            <div id="custom-panel" class="custom-panel" hidden>
+              <h3>Perfil personalizado</h3>
+              <div class="form-grid custom-grid">
+                <div class="field">
+                  <label for="custom-bitrate-range">Bitrate (kbps)</label>
+                  <div class="range-row">
+                    <input type="range" id="custom-bitrate-range" class="range" min="16" max="256" step="8" />
+                    <input type="number" id="custom-bitrate" class="input input-narrow" min="16" max="256" step="8" aria-label="Bitrate em kbps" />
+                  </div>
+                  <p class="hint">Valores típicos: 32 (voz), 64 (música básica), 96–128 (música), 160–256 (alta fidelidade).</p>
+                </div>
+                <div class="field">
+                  <label for="custom-channels">Canais</label>
+                  <select id="custom-channels" class="select">
+                    <option value="1">Mono (1 canal)</option>
+                    <option value="2">Estéreo (2 canais)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="custom-ptime">Tamanho do pacote (ptime)</label>
+                  <select id="custom-ptime" class="select">
+                    <option value="10">10 ms — menor latência</option>
+                    <option value="20">20 ms — equilibrado</option>
+                    <option value="40">40 ms — mais eficiente</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="custom-buffer">Buffer de reprodução sugerido</label>
+                  <div class="range-row">
+                    <input type="range" id="custom-buffer" class="range" min="0" max="500" step="10" />
+                    <output id="custom-buffer-out" for="custom-buffer">80 ms</output>
+                  </div>
+                  <p class="hint">Reserva no player para suavizar o Wi-Fi. 0 deixa o navegador decidir; valores maiores aumentam a latência.</p>
+                </div>
+                <div class="field">
+                  <span class="field-label">Correção de perda (FEC)</span>
+                  <label class="switch">
+                    <input type="checkbox" id="custom-fec" />
+                    <span class="switch-track"></span>
+                  </label>
+                  <p class="hint">Envia redundância para recuperar pequenas perdas de pacote sem pausas.</p>
+                </div>
+                <div class="field">
+                  <span class="field-label">Estimativa de rede por ouvinte</span>
+                  <div class="estimate mono" id="custom-estimate">~73 kbps</div>
+                  <p class="hint">Opus + cabeçalhos RTP/UDP/IP (aproximado).</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer-actions">
+              <button id="btn-apply-quality" class="btn btn-primary" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+                Aplicar qualidade
+              </button>
+              <span id="quality-dirty" class="hint" hidden>Alterações ainda não aplicadas</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================================================ CONFIGURAÇÕES -->
+        <section id="config" class="section" aria-labelledby="titulo-config">
+          <div class="config-grid">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-heading">
+                  <h2 id="titulo-config">Segurança e acesso</h2>
+                  <p class="card-subtitle">Senha opcional para ouvintes, limite de conexões e validade das sessões</p>
+                </div>
+                <span id="password-badge" class="badge badge-neutral">Sem senha</span>
+              </div>
+              <form id="form-security" novalidate>
+                <div class="form-row">
+                  <div class="form-row-text">
+                    <span class="form-row-title" id="password-row-title">Senha de acesso</span>
+                    <span class="hint" id="password-row-hint">Quando definida, cada ouvinte digita a senha uma vez por sessão.</span>
+                  </div>
+                  <button type="button" id="btn-toggle-password-form" class="btn btn-sm">Definir senha</button>
+                </div>
+                <div id="password-form" class="password-form" hidden>
+                  <div class="field">
+                    <label for="input-password">Nova senha (mínimo 4 caracteres)</label>
+                    <input type="password" id="input-password" class="input" autocomplete="new-password" minlength="4" maxlength="128" />
+                  </div>
+                  <div class="field">
+                    <label for="input-password-confirm">Confirmar senha</label>
+                    <input type="password" id="input-password-confirm" class="input" autocomplete="new-password" maxlength="128" />
+                  </div>
+                  <div class="row">
+                    <button type="submit" class="btn btn-primary btn-sm" id="btn-save-password">Salvar senha</button>
+                    <button type="button" class="btn btn-sm btn-ghost" id="btn-cancel-password">Cancelar</button>
+                  </div>
+                </div>
+                <div class="form-row" id="password-remove-row" hidden>
+                  <div class="form-row-text">
+                    <span class="form-row-title">Remover senha</span>
+                    <span class="hint">O acesso dos ouvintes volta a ser livre, sem digitação de senha.</span>
+                  </div>
+                  <button type="button" id="btn-remove-password" class="btn btn-sm btn-danger">Remover senha</button>
+                </div>
+                <div class="form-grid compact-grid">
+                  <div class="field">
+                    <label for="input-max-clients">Máximo de ouvintes simultâneos</label>
+                    <input type="number" id="input-max-clients" class="input" min="1" max="64" step="1" />
+                  </div>
+                  <div class="field">
+                    <label for="input-ttl">Validade da sessão (horas)</label>
+                    <input type="number" id="input-ttl" class="input" min="1" max="168" step="1" />
+                  </div>
+                  <div class="field">
+                    <label for="input-attempts">Tentativas de senha por minuto</label>
+                    <input type="number" id="input-attempts" class="input" min="1" max="60" step="1" />
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="btn-save-security" class="btn btn-primary">Salvar segurança</button>
+                </div>
+                <p id="security-error" class="error-text" role="alert"></p>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-heading">
+                  <h2>Servidor e identificação</h2>
+                  <p class="card-subtitle">Porta HTTP, nome da transmissão e comportamento ao iniciar</p>
+                </div>
+              </div>
+              <form id="form-server" novalidate>
+                <div class="form-grid compact-grid">
+                  <div class="field">
+                    <label for="input-station">Nome da transmissão</label>
+                    <input type="text" id="input-station" class="input" maxlength="48" autocomplete="off" />
+                  </div>
+                  <div class="field">
+                    <label for="input-port">Porta HTTP (1024–65535)</label>
+                    <input type="number" id="input-port" class="input" min="1024" max="65535" step="1" />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-row-text">
+                    <span class="form-row-title">Abrir o painel no navegador ao iniciar</span>
+                    <span class="hint">Desative para iniciar direto na bandeja/sem janela.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="input-open-browser" />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <div class="form-row-text">
+                    <span class="form-row-title">Retomar a transmissão ao abrir o aplicativo</span>
+                    <span class="hint">Se ela estava no ar quando o app foi fechado, volta automaticamente.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="input-resume" />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="form-row">
+                  <div class="form-row-text">
+                    <span class="form-row-title">Pré-visualizar o VU Meter com a transmissão parada</span>
+                    <span class="hint">Mantém uma captura leve da fonte só para o medidor de nível.</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="input-vu-preview" />
+                    <span class="switch-track"></span>
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="btn-save-server" class="btn btn-primary">Salvar configurações</button>
+                  <button type="button" id="btn-restart-server" class="btn">Reiniciar servidor</button>
+                </div>
+                <p id="server-error" class="error-text" role="alert"></p>
+              </form>
+              <div id="restart-banner" class="alert alert-info" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 12a9 9 0 1 1-2.6-6.4" /><path d="M21 3v6h-6" />
+                </svg>
+                <span id="restart-banner-text"></span>
+                <a id="restart-banner-link" class="btn btn-sm btn-primary" href="#" target="_blank" rel="noopener" hidden>Abrir painel na nova porta</a>
+              </div>
+              <hr class="divider" />
+              <div class="sys-info">
+                <span class="hint">
+                  Versão <span id="about-version">—</span> ·
+                  <span id="about-platform">—</span> ·
+                  Logs: <span id="about-log" class="mono break-word">—</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="admin-footer">
+          <span>Audio Network Stream — WebRTC/Opus na rede local, sem serviços externos.</span>
+          <span>Fechar esta janela não interrompe a transmissão nem o servidor.</span>
+        </footer>
+      </main>
+    </div>
+
+    <div id="toast-stack" class="toast-stack" role="status" aria-live="polite"></div>
+
+    <template id="client-row-template">
+      <tr data-client-id="">
+        <td data-label="Ouvinte">
+          <div class="client-name">
+            <span class="client-avatar" data-field="avatar" aria-hidden="true"></span>
+            <div class="client-name-text">
+              <span class="client-title" data-field="name"></span>
+              <span class="client-sub mono" data-field="meta"></span>
+            </div>
+          </div>
+        </td>
+        <td data-label="Dispositivo">
+          <div class="client-device">
+            <span data-field="browser"></span>
+            <span class="hint" data-field="device_type"></span>
+          </div>
+        </td>
+        <td data-label="Estado">
+          <div class="cell-state">
+            <span class="badge" data-field="state"><span class="dot"></span><span data-field="state_text"></span></span>
+            <div class="hint" data-field="playing"></div>
+          </div>
+        </td>
+        <td data-label="Latência" class="mono" data-field="rtt"></td>
+        <td data-label="Bitrate" class="mono" data-field="bitrate"></td>
+        <td data-label="Perda" class="mono" data-field="loss"></td>
+        <td data-label="Jitter" class="mono" data-field="jitter"></td>
+        <td data-label="Qualidade"><span class="badge" data-field="quality"></span></td>
+        <td data-label="Ação" class="col-action">
+          <button type="button" class="btn btn-sm btn-danger" data-action="disconnect">Desconectar</button>
+        </td>
+      </tr>
+    </template>
+
+    <template id="device-template">
+      <button type="button" class="device-card" data-device-id="">
+        <span class="device-icon" data-field="icon" aria-hidden="true"></span>
+        <span class="device-info">
+          <span class="device-name" data-field="name"></span>
+          <span class="device-meta mono" data-field="meta"></span>
+        </span>
+        <span class="device-badges" data-field="badges"></span>
+        <span class="device-check" data-field="check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 9.5 17 19 7.5" /></svg>
+        </span>
+      </button>
+    </template>
+  </body>
+</html>

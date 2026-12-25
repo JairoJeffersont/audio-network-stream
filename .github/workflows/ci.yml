@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Testes (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Dependências do sistema
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libportaudio2 pulseaudio-utils libgl1 libegl1
+
+      - name: Instalar o projeto e as dependências de desenvolvimento
+        run: python -m pip install -e ".[dev]"
+
+      - name: Lint (ruff)
+        run: ruff check src tests scripts packaging/entrypoint.py
+
+      - name: Testes unitários, de API e WebRTC ponta a ponta
+        run: pytest -m "not slow and not browser" -q -p no:cacheprovider
+
+      - name: Teste de interface real no Chrome (apenas Python 3.13)
+        if: matrix.python-version == '3.13'
+        run: |
+          if command -v google-chrome >/dev/null 2>&1 || [ -x /opt/google/chrome/google-chrome ]; then
+            pytest -m browser -q -p no:cacheprovider
+          else
+            echo "Google Chrome não encontrado neste runner; teste de navegador ignorado."
+          fi

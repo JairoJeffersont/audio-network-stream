@@ -1,0 +1,55 @@
+name: Build Windows
+
+# Gera o executável (PyInstaller), o zip portátil e o instalador Inno Setup.
+# Em tags v*, publica os arquivos em uma GitHub Release.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Windows x64 (PyInstaller + Inno Setup)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Instalar o projeto
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint e testes (sem navegador/soak)
+        run: |
+          ruff check src tests scripts packaging/entrypoint.py
+          python -m pytest -m "not slow and not browser" -q -p no:cacheprovider
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build Windows (PyInstaller + zip portátil + instalador)
+        shell: pwsh
+        run: ./packaging/windows/build_windows.ps1 -SkipTests
+
+      - name: Artefatos
+        uses: actions/upload-artifact@v4
+        with:
+          name: audio-network-stream-windows-x64
+          path: dist/windows/*
+          if-no-files-found: error
+
+      - name: Publicar release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/windows/*
+          generate_release_notes: true

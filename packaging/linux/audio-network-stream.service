@@ -1,0 +1,15 @@
+[Unit]
+Description=Audio Network Stream (transmissor de áudio pela rede local)
+Documentation=https://github.com/SEU-USUARIO/audio-network-stream
+After=graphical-session.target network-online.target
+Wants=network-online.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/audio-network-stream --no-browser --no-tray
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
