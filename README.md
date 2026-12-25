@@ -10,17 +10,6 @@ com um painel administrativo web em `http://localhost:8765/admin`. Os ouvintes
 escaneiam o **QR Code**, abrem a página do cliente no navegador (PWA instalável)
 e o áudio chega via **WebRTC/Opus**.
 
-| Painel administrativo (tema escuro) | Cliente ouvindo |
-| --- | --- |
-| ![Painel administrativo](docs/screenshots/admin-com-cliente.png) | ![Cliente reproduzindo](docs/screenshots/client-playing.png) |
-
-| Painel claro | Painel no celular | Cliente no celular |
-| --- | --- | --- |
-| ![Painel claro](docs/screenshots/admin-light.png) | ![Painel mobile](docs/screenshots/admin-mobile.png) | ![Cliente mobile](docs/screenshots/client-mobile.png) |
-
-> Capturas reais feitas pelo teste de navegador (`pytest -m browser`) contra o
-> servidor real com uma fonte de áudio de teste (senoide de 440 Hz).
-
 ## Funcionalidades
 
 - **Transmissor para Windows e Linux** com ícone e menu na bandeja do sistema
