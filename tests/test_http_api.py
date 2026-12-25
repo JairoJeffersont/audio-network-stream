@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import sys
 
 import httpx
 import pytest
@@ -166,7 +167,7 @@ async def test_public_info_and_initial_snapshot(app):
         assert r.status_code == 200
         snap = r.json()
         assert snap["type"] == "snapshot"
-        assert snap["app"] == {"name": APP_NAME, "version": __version__, "platform": "linux"}
+        assert snap["app"] == {"name": APP_NAME, "version": __version__, "platform": sys.platform}
         assert snap["clients"] == []
         assert snap["stream"]["state"] == "stopped"
         assert snap["stream"]["streaming"] is False
